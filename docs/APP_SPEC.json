@@ -1,0 +1,66 @@
+{
+  "name": "Blankpage",
+  "purpose": "A mobile-first notepad that hides each sentence as you finish it, so writers push through first drafts without re-reading; notes are encrypted zero-knowledge with the user's own passphrase. Simple enough to use one-handed on a phone.",
+  "actors": [
+    "writer (guest or signed-in, writes drafts in focus mode)",
+    "subscriber (paid Pro plan)",
+    "admin (storefront management)"
+  ],
+  "entities": [
+    {
+      "name": "User",
+      "relationships": [
+        "has many Notes",
+        "holds vault passphrase verifier (never the passphrase itself)",
+        "has one subscription plan"
+      ]
+    },
+    {
+      "name": "Note",
+      "relationships": [
+        "belongs to User",
+        "stores AES-GCM ciphertext of title and body (key derived from passphrase in the browser)",
+        "has focus-mode preference"
+      ]
+    },
+    {
+      "name": "Subscription",
+      "relationships": [
+        "belongs to User",
+        "granted via storefront checkout"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "write-note",
+      "description": "Open a blank page, type; when you advance (Enter / tap next), the previous sentence fades away and stays hidden until you choose to review"
+    },
+    {
+      "name": "unlock",
+      "description": "Enter vault passphrase; notes decrypt in the browser and are readable only while unlocked"
+    },
+    {
+      "name": "grammar-check",
+      "description": "Inline autocorrect suggestions for obvious grammar/typo issues as you write, applied with one tap"
+    },
+    {
+      "name": "manage-notes",
+      "description": "List, search titles, delete; tapping a note reopens it in focus mode"
+    },
+    {
+      "name": "upgrade",
+      "description": "Guest-first storefront checkout to subscribe to Blankpage Pro (unlimited notes, advanced grammar, offline mode)"
+    }
+  ],
+  "modules": [
+    "storefront"
+  ],
+  "integrations": [
+    {
+      "name": "grammar-check",
+      "demo_adapter": true
+    }
+  ],
+  "seed_demo": "A demo user with 3 notes encrypted under a known demo passphrase, showing focus mode with hidden sentences and a Pro plan product in the storefront"
+}
